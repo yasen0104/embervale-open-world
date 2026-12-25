@@ -1,4 +1,8 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
+// EMBERVALE — An Open World Adventure. A 3D open-world valley (village, forest, lake, snow peak,
+// ruins) with a five-stage quest chain, enemy AI and a boss, day-night cycle and rain, built as a
+// single static game/index.html that plays offline with no network requests.
+//
+// Entry program (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
 // screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
@@ -160,6 +164,7 @@ function dossierRefusals(dir: string, root: 'game' | 'app', caps: DossierCaps): 
   return found;
 }
 
+/** EMBERVALE entry: refusal reporting kept explicit so a failed dossier build is diagnosable from stderr alone. */
 /** What main.ts prints on stderr when buildDossier refuses: every refusal dossierRefusals finds, then buildDossier's own words. */
 function refusalReport(dir: string, root: 'game' | 'app', caps: DossierCaps, err: Error): string {
   let found: string[] = [];
